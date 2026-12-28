@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="محرك سهم — محرك ألعاب عربي مصمم للموبايل، مبني على Godot. اصنع لعبتك من موبايلك." />
+<link rel="icon" href="data:," />
+<title>محرك سهم — اصنع لعبتك من موبايلك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7C3AED; --purple-dark:#5B21B6; --cyan:#06B6D4; --cyan-soft:#22D3EE;
+    --bg:#F6F2FF; --bg-2:#EFE7FF; --surface:#FFFFFF; --surface-2:#FBF9FF;
+    --ink:#1E1B2E; --muted:#5C5570; --line:#E3D9F7;
+    --shadow:0 24px 60px -24px rgba(91,33,182,.35);
+    --shadow-sm:0 10px 30px -14px rgba(91,33,182,.28);
+    --nav-bg:rgba(246,242,255,.86);
+    --code-bg:#17122B; --code-ink:#E9E4FF;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#120D24; --bg-2:#1A1233; --surface:#1E1738; --surface-2:#241B45;
+      --ink:#F3EFFF; --muted:#B9AED6; --line:#352A5C;
+      --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+      --shadow-sm:0 10px 30px -14px rgba(0,0,0,.6);
+      --nav-bg:rgba(18,13,36,.86);
+      --code-bg:#0C0820; --code-ink:#E9E4FF;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#120D24; --bg-2:#1A1233; --surface:#1E1738; --surface-2:#241B45;
+    --ink:#F3EFFF; --muted:#B9AED6; --line:#352A5C;
+    --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+    --shadow-sm:0 10px 30px -14px rgba(0,0,0,.6);
+    --nav-bg:rgba(18,13,36,.86);
+    --code-bg:#0C0820; --code-ink:#E9E4FF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Cairo",system-ui,sans-serif;
+    font-size:17px; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:"Cairo",sans-serif;line-height:1.25;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block}
+  .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+  section{scroll-margin-top:92px}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;background:var(--nav-bg);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;padding:10px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Cairo";font-weight:900;font-size:22px}
+  .brand small{display:block;font-size:11px;font-weight:700;color:var(--muted);line-height:1.2}
+  .logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;box-shadow:var(--shadow-sm);flex:none}
+  .nav-links{display:flex;gap:4px;margin-inline-start:auto}
+  .nav-links a{padding:10px 14px;border-radius:12px;font-weight:600;font-size:15.5px;color:var(--muted);min-height:44px;display:flex;align-items:center}
+  .nav-links a:hover{color:var(--purple);background:var(--bg-2)}
+  .icon-btn{
+    width:44px;height:44px;border-radius:13px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none;
+  }
+  .icon-btn:hover{border-color:var(--purple);color:var(--purple)}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:54px;padding:12px 26px;border-radius:16px;font-family:"Cairo";
+    font-weight:800;font-size:17px;border:2px solid transparent;cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:linear-gradient(135deg,var(--purple),#9333EA 55%,var(--cyan));color:#fff;box-shadow:0 16px 34px -14px rgba(124,58,237,.65)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 40px -14px rgba(124,58,237,.7)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--purple);color:var(--purple);transform:translateY(-2px)}
+  .btn-nav{min-height:44px;padding:8px 20px;font-size:15.5px;border-radius:13px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:64px 0 84px;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 88% -6%, rgba(124,58,237,.22), transparent 65%),
+      radial-gradient(520px 360px at 4% 18%, rgba(6,182,212,.18), transparent 65%),
+      radial-gradient(700px 420px at 50% 115%, rgba(147,51,234,.14), transparent 65%);
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:7px 16px;
+    font-weight:700;font-size:14.5px;color:var(--purple);box-shadow:var(--shadow-sm);
+  }
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--cyan))}
+  .hero h1{font-size:clamp(52px,8.5vw,88px);font-weight:900;margin:20px 0 6px;letter-spacing:-.5px}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--purple) 10%,#9333EA 45%,var(--cyan) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-family:"Cairo";font-size:clamp(26px,4.4vw,40px);font-weight:800;line-height:1.4}
+  .hero-desc{color:var(--muted);font-size:18.5px;max-width:34em;margin-top:16px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-note{margin-top:16px;font-size:14.5px;color:var(--muted);display:flex;gap:8px;align-items:flex-start;max-width:34em}
+  .hero-note svg{flex:none;margin-top:5px;color:var(--purple)}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-weight:700;font-size:15px}
+  .hero-points span{display:inline-flex;align-items:center;gap:7px}
+  .hero-points svg{color:var(--cyan)}
+
+  /* Phone / editor mockup */
+  .stage{position:relative;max-width:420px;width:100%;margin-inline:auto}
+  .phone{
+    background:#17122B;border-radius:44px;padding:12px;box-shadow:var(--shadow);
+    border:1px solid rgba(255,255,255,.14);position:relative;z-index:2;
+  }
+  .screen{background:linear-gradient(180deg,#241B45,#17122B);border-radius:34px;overflow:hidden;color:#F3EFFF}
+  .screen-top{display:flex;align-items:center;gap:9px;padding:14px 16px 10px}
+  .screen-top .logo{width:30px;height:30px;border-radius:9px}
+  .screen-top b{font-family:"Cairo";font-size:16px}
+  .screen-top .pill{margin-inline-start:auto;font-size:11.5px;font-weight:700;background:rgba(34,211,238,.16);color:#67E8F9;border:1px solid rgba(34,211,238,.4);padding:3px 10px;border-radius:999px}
+  .viewport{position:relative;height:238px;margin:4px 12px;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#2E1065 0%,#5B21B6 46%,#0E7490 100%)}
+  .viewport .grid-lines{position:absolute;inset:0;background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 34px)}
+  .moon{position:absolute;top:22px;inset-inline-start:26px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#fff,#C4B5FD 70%);box-shadow:0 0 34px rgba(196,181,253,.8)}
+  .hill{position:absolute;bottom:-46px;border-radius:50%}
+  .hill.a{width:320px;height:150px;background:#1E1B4B;inset-inline-start:-70px}
+  .hill.b{width:300px;height:130px;background:#11102E;inset-inline-end:-80px;bottom:-58px}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:34px;background:#0B0820;border-top:3px solid #22D3EE}
+  .hero-char{position:absolute;bottom:34px;inset-inline-start:64px;width:34px;height:48px}
+  .hero-char .head{width:24px;height:24px;border-radius:50%;background:#FDE68A;margin-inline:auto;border:3px solid #17122B}
+  .hero-char .body{width:30px;height:26px;border-radius:10px 10px 6px 6px;background:linear-gradient(135deg,#7C3AED,#06B6D4);margin:-3px auto 0;border:3px solid #17122B}
+  .enemy{position:absolute;bottom:34px;inset-inline-end:56px;width:44px;height:40px;background:#0B0820;border:3px solid #F472B6;border-radius:46% 46% 40% 40%}
+  .enemy::before,.enemy::after{content:"";position:absolute;top:13px;width:7px;height:7px;border-radius:50%;background:#F472B6}
+  .enemy::before{inset-inline-start:10px}.enemy::after{inset-inline-end:10px}
+  .sel-box{position:absolute;bottom:28px;inset-inline-start:52px;width:58px;height:64px;border:2px dashed #22D3EE;border-radius:10px}
+  .sel-box i{position:absolute;width:9px;height:9px;background:#22D3EE;border-radius:2px}
+  .sel-box i:nth-child(1){top:-5px;inset-inline-start:-5px}.sel-box i:nth-child(2){top:-5px;inset-inline-end:-5px}
+  .sel-box i:nth-child(3){bottom:-5px;inset-inline-start:-5px}.sel-box i:nth-child(4){bottom:-5px;inset-inline-end:-5px}
+  .tree{padding:12px 16px 6px}
+  .tree h4{margin:0 0 8px;font-family:"Cairo";font-size:13.5px;color:#B9AED6}
+  .node{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:12px;font-size:14.5px;font-weight:600}
+  .node small{margin-inline-start:auto;color:#8B7FB8;font-size:11.5px;font-weight:600;direction:ltr}
+  .node.sel{background:rgba(124,58,237,.32);outline:1px solid rgba(167,139,250,.65)}
+  .node .nd{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.09);flex:none}
+  .toolbar{display:flex;gap:10px;padding:12px 14px 16px}
+  .tool{flex:1;min-height:52px;border-radius:15px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:#E9E4FF}
+  .tool.play{background:linear-gradient(135deg,#7C3AED,#06B6D4);border:none;color:#fff}
+  .float-card{
+    position:absolute;z-index:3;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:13px 16px;max-width:230px;
+  }
+  .float-card b{font-family:"Cairo";font-size:15px;display:flex;align-items:center;gap:8px}
+  .float-card p{font-size:13.5px;color:var(--muted);line-height:1.65;margin-top:3px}
+  .float-card .fc-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--purple),var(--cyan));flex:none}
+  .fc-a{top:34px;inset-inline-start:-118px}
+  .fc-b{bottom:64px;inset-inline-end:-112px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .fc-a{animation:bob 5.5s ease-in-out infinite}
+  .fc-b{animation:bob 6.5s ease-in-out infinite reverse}
+
+  /* ---------- Sections ---------- */
+  .section{padding:84px 0}
+  .section.alt{background:var(--surface-2);border-block:1px solid var(--line)}
+  .sec-head{max-width:680px;margin-bottom:44px}
+  .sec-head.center{margin-inline:auto;text-align:center}
+  .kicker{font-family:"Cairo";font-weight:800;color:var(--purple);font-size:15px;display:inline-flex;align-items:center;gap:9px}
+  .kicker::before{content:"";width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+  .sec-head.center .kicker::after{content:"";width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+  .sec-head h2{font-size:clamp(30px,4.6vw,44px);font-weight:900;margin:10px 0 12px}
+  .sec-head p{color:var(--muted);font-size:17.5px}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feature{
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:28px 26px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .feature:hover{transform:translateY(-5px);border-color:var(--purple);box-shadow:var(--shadow-sm)}
+  .f-ic{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;color:#fff;margin-bottom:18px;background:linear-gradient(135deg,var(--purple),#9333EA)}
+  .feature:nth-child(2) .f-ic{background:linear-gradient(135deg,#9333EA,var(--cyan))}
+  .feature:nth-child(3) .f-ic{background:linear-gradient(135deg,var(--cyan),#0891B2)}
+  .feature:nth-child(4) .f-ic{background:linear-gradient(135deg,#DB2777,var(--purple))}
+  .feature:nth-child(5) .f-ic{background:linear-gradient(135deg,#312E81,var(--purple))}
+  .feature:nth-child(6) .f-ic{background:linear-gradient(135deg,var(--purple),var(--cyan))}
+  .feature h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .feature p{color:var(--muted);font-size:15.5px}
+
+  /* Showcase */
+  .show-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .check-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+  .check-list li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+  .check-list .ck{width:28px;height:28px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--purple),var(--cyan));margin-top:2px}
+  .check-list b{font-family:"Cairo"}
+  .check-list span{color:var(--muted)}
+  .code-card{background:var(--code-bg);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+  .code-head{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1);color:#B9AED6;font-size:13.5px;font-weight:700}
+  .code-head .dots{display:flex;gap:6px}
+  .code-head .dots i{width:11px;height:11px;border-radius:50%}
+  .code-head .file{margin-inline-start:6px;direction:ltr;font-family:ui-monospace,Menlo,monospace}
+  .code-card pre{margin:0;padding:20px 22px;overflow-x:auto;direction:ltr;text-align:left;color:var(--code-ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.85}
+  .tk-k{color:#C4B5FD}.tk-s{color:#67E8F9}.tk-c{color:#8B7FB8;font-family:"IBM Plex Sans Arabic",sans-serif}.tk-n{color:#FBBF24}.tk-f{color:#F9A8D4}
+  .explain{
+    margin:0 14px 14px;background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.45);
+    border-radius:16px;padding:14px 17px;color:#EDE9FE;font-size:15px;
+  }
+  .explain b{font-family:"Cairo";color:#fff;display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .explain b svg{color:#67E8F9}
+
+  /* Addons */
+  .addons{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .addon{border-radius:28px;padding:34px 32px;position:relative;overflow:hidden;color:#fff;box-shadow:var(--shadow-sm)}
+  .addon.ai{background:linear-gradient(140deg,#4C1D95,#7C3AED 52%,#0891B2)}
+  .addon.horror{background:linear-gradient(140deg,#1F1035,#3B0764 55%,#831843)}
+  .addon .a-ic{width:62px;height:62px;border-radius:19px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;margin-bottom:20px}
+  .addon h3{font-size:26px;font-weight:900;margin-bottom:10px}
+  .addon p{color:rgba(255,255,255,.86);font-size:16px;max-width:30em}
+  .addon .tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .addon .tags span{font-size:13.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:5px 13px;border-radius:999px}
+  .addon .glow{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.4),transparent 68%);top:-110px;inset-inline-end:-80px;pointer-events:none}
+  .addon.horror .glow{background:radial-gradient(circle,rgba(244,114,182,.35),transparent 68%)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 26px;position:relative}
+  .step .num{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    font-family:"Cairo";font-weight:900;font-size:23px;color:#fff;
+    background:linear-gradient(135deg,var(--purple),var(--cyan));margin-bottom:18px;box-shadow:var(--shadow-sm);
+  }
+  .step h3{font-size:20px;font-weight:800;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15.5px}
+  .step code{direction:ltr;display:inline-block;background:var(--bg-2);border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:13.5px;color:var(--purple);font-family:ui-monospace,Menlo,monospace}
+
+
+  /* Pricing / VIP recharge */
+  .plans{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:stretch}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px 32px;display:flex;flex-direction:column}
+  .plan h3{font-size:23px;font-weight:900}
+  .plan .plan-sub{color:var(--muted);font-size:15.5px;margin-top:6px}
+  .price{display:flex;align-items:baseline;gap:9px;margin:22px 0 4px;font-family:"Cairo"}
+  .price .amount{font-size:58px;font-weight:900;line-height:1}
+  .price .cur{font-size:20px;font-weight:800}
+  .price .per{color:var(--muted);font-weight:700;font-size:15.5px}
+  .plan ul{list-style:none;margin:20px 0 28px;padding:0;display:grid;gap:12px;font-size:16px}
+  .plan li{display:flex;gap:11px;align-items:flex-start}
+  .plan li svg{flex:none;margin-top:5px;color:var(--cyan)}
+  .plan .btn{margin-top:auto;width:100%}
+  .plan.vip{
+    position:relative;overflow:hidden;color:#fff;border:none;box-shadow:var(--shadow);
+    background:linear-gradient(145deg,#4C1D95,#7C3AED 52%,#0891B2);
+  }
+  .plan.vip::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+    radial-gradient(360px 220px at 8% 0%,rgba(34,211,238,.45),transparent 65%),
+    radial-gradient(340px 220px at 96% 108%,rgba(217,70,239,.38),transparent 65%)}
+  .plan.vip>*{position:relative}
+  .plan.vip .plan-sub{color:rgba(255,255,255,.85)}
+  .plan.vip .price .per{color:rgba(255,255,255,.8)}
+  .plan.vip li svg{color:#67E8F9}
+  .trial-badge{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);
+    border-radius:999px;padding:6px 15px;font-weight:800;font-size:14px;margin-bottom:16px;
+  }
+  .months-label{font-family:"Cairo";font-weight:800;font-size:16px;margin:20px 0 12px}
+  .months{display:flex;flex-wrap:wrap;gap:10px}
+  .month-chip{
+    min-height:50px;padding:10px 20px;border-radius:15px;cursor:pointer;
+    font-family:"Cairo";font-weight:800;font-size:16px;color:#fff;
+    background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.38);
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .month-chip:hover{border-color:#fff}
+  .month-chip:active{transform:scale(.97)}
+  .month-chip[aria-pressed="true"]{background:#fff;color:var(--purple-dark);border-color:#fff}
+  .vip-total{
+    display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;
+    background:rgba(12,8,32,.32);border:1px solid rgba(255,255,255,.28);
+    border-radius:17px;padding:15px 19px;margin:20px 0 4px;font-size:15.5px;
+  }
+  .vip-total b{font-family:"Cairo";font-size:24px;font-weight:900}
+  .btn-soon{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.5);cursor:not-allowed;box-shadow:none}
+  .vip-note{font-size:14px;color:rgba(255,255,255,.82);margin-top:14px;text-align:center}
+  .vip-how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .vip-how .how{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+  .vip-how .how .n{
+    width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;
+    font-family:"Cairo";font-weight:900;font-size:18px;color:#fff;
+    background:linear-gradient(135deg,var(--purple),var(--cyan));
+  }
+  .vip-how .how b{font-family:"Cairo";display:block;font-size:16.5px}
+  .vip-how .how p{color:var(--muted);font-size:14.5px;line-height:1.65}
+  @media (max-width:880px){
+    .plans{grid-template-columns:1fr}
+    .vip-how{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .plan{padding:28px 24px}
+    .month-chip{flex:1 1 calc(50% - 10px)}
+    .price .amount{font-size:50px}
+  }
+
+  /* Download CTA */
+  .cta{
+    position:relative;overflow:hidden;border-radius:34px;color:#fff;text-align:center;
+    padding:64px 32px;background:linear-gradient(135deg,#4C1D95,#7C3AED 48%,#0891B2);
+    box-shadow:var(--shadow);
+  }
+  .cta::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(420px 260px at 12% 0%,rgba(34,211,238,.45),transparent 65%),
+    radial-gradient(420px 260px at 90% 110%,rgba(217,70,239,.4),transparent 65%)}
+  .cta>*{position:relative}
+  .cta h2{font-size:clamp(30px,5vw,46px);font-weight:900;margin-bottom:14px}
+  .cta p{color:rgba(255,255,255,.88);max-width:38em;margin-inline:auto;font-size:17.5px}
+  .cta .hero-cta{justify-content:center}
+  .btn-white{background:#fff;color:var(--purple-dark);box-shadow:0 16px 34px -14px rgba(0,0,0,.45)}
+  .btn-white:hover{transform:translateY(-2px)}
+  .btn-outline-w{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-outline-w:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+  .cta .small{margin-top:18px;font-size:14px;color:rgba(255,255,255,.75)}
+
+  /* FAQ */
+  .faq{max-width:780px;margin-inline:auto;display:grid;gap:14px}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .faq details[open]{border-color:var(--purple)}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;
+    padding:19px 24px;font-family:"Cairo";font-weight:800;font-size:18px;min-height:56px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{margin-inline-start:auto;width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;background:var(--bg-2);color:var(--purple);transition:transform .25s ease}
+  .faq details[open] summary .plus{transform:rotate(45deg)}
+  .faq .answer{padding:0 24px 22px;color:var(--muted);font-size:16px}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);background:var(--surface-2);padding:52px 0 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;justify-content:space-between}
+  .foot-brand{max-width:360px}
+  .foot-brand p{color:var(--muted);font-size:15px;margin-top:12px}
+  .foot-links{display:flex;flex-direction:column;gap:4px}
+  .foot-links b{font-family:"Cairo";margin-bottom:8px}
+  .foot-links a{color:var(--muted);font-weight:600;padding:7px 0;min-height:38px;display:flex;align-items:center;gap:8px}
+  .foot-links a:hover{color:var(--purple)}
+  .foot-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;color:var(--muted);font-size:14px}
+
+  /* Reveal — content is visible by default; JS only pre-hides below-fold
+     items it is about to animate, with a failsafe that reveals everything. */
+  .reveal{transition:transform .7s ease}
+  .reveal.pre{transform:translateY(22px)}
+  .reveal.in{transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal,.reveal.pre{opacity:1;transform:none;transition:none}
+    .fc-a,.fc-b{animation:none}
+    .btn,.feature{transition:none}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1020px){
+    .fc-a{inset-inline-start:-14px}
+    .fc-b{inset-inline-end:-14px}
+    .features{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:880px){
+    .nav-links{display:none}
+    .nav-in .btn-nav{margin-inline-start:auto}
+    .hero{padding:44px 0 64px}
+    .hero-grid{grid-template-columns:1fr;gap:52px}
+    .hero-desc,.hero-note{max-width:none}
+    .show-grid{grid-template-columns:1fr;gap:36px}
+    .addons{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .section{padding:62px 0}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .wrap{width:calc(100% - 32px)}
+    .features{grid-template-columns:1fr}
+    .hero-cta .btn{flex:1 1 100%}
+    .float-card{max-width:196px;padding:11px 14px}
+    .fc-a{top:-26px;inset-inline-start:0}
+    .fc-b{bottom:-24px;inset-inline-end:0}
+    .stage{margin-top:26px;margin-bottom:26px}
+    .cta{padding:48px 22px;border-radius:26px}
+    .addon{padding:28px 24px}
+    .brand small{display:none}
+    .btn-nav{padding:8px 14px}
+    .code-card pre{font-size:12.5px;padding:16px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="محرك سهم — الرئيسية">
+      <span class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 20C9 13 14 8 20 4M20 4h-6.5M20 4v6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>محرك سهم<small>SAHM ENGINE</small></span>
+    </a>
+    <nav class="nav-links" aria-label="أقسام الموقع">
+      <a href="#features">المميزات</a>
+      <a href="#addons">الإضافات</a>
+      <a href="#start">إزاي تبدأ</a>
+      <a href="#vip">شحن VIP</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="تبديل الثيم الليلي والنهاري">
+      <svg id="themeIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button>
+    <a class="btn btn-primary btn-nav" href="https://github.com/amrkillbox-gif/godot/actions/workflows/android_builds.yml" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+      تحميل
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><span class="dot"></span> مبني على Godot</span>
+        <h1>محرك <span class="grad">سهم</span></h1>
+        <p class="tagline">اصنع لعبتك من موبايلك</p>
+        <p class="hero-desc">
+          محرك ألعاب عربي من الأساس، مصمم يشتغل باللمس على الموبايل: شرح كل عقدة بالعربي مع أمثلة كود،
+          ومساعد ذكاء اصطناعي بيكلمك بلغتك جوه المحرك نفسه. من غير كمبيوتر، ومن غير ما تتوه في واجهة إنجليزية.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/amrkillbox-gif/godot/actions/workflows/android_builds.yml" target="_blank" rel="noopener">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            تحميل نسخة أندرويد
+          </a>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@Sahm-Engine" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2.05-2.05C18.6 3.75 12 3.75 12 3.75s-6.6 0-8.45.5A2.9 2.9 0 0 0 1.5 6.3C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2.05 2.05c1.85.5 8.45.5 8.45.5s6.6 0 8.45-.5a2.9 2.9 0 0 0 2.05-2.05C23 15.85 23 12 23 12ZM9.75 15.5v-7L15.5 12l-5.75 3.5Z"/></svg>
+            شوفه على يوتيوب
+          </a>
+        </div>
+        <p class="hero-note">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9.5v.5"/></svg>
+          <span>التحميل حالياً من صفحة البناء على GitHub: افتح الرابط، اختار أحدث تشغيل ناجح، ونزّل ملف المحرر من قسم Artifacts.</span>
+        </p>
+        <div class="hero-points">
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> عربي من الأساس</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> مصمم للمس</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> نسخة مجانية</span>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="float-card fc-a">
+          <b><span class="fc-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span> شرح بالعربي</b>
+          <p>كل عقدة ليها شرح مبسط ومثال كود جاهز للتجربة.</p>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <div class="screen-top">
+              <span class="logo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 20C9 13 14 8 20 4M20 4h-6.5M20 4v6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <b>محرك سهم</b>
+              <span class="pill">مشهدي الأول</span>
+            </div>
+            <div class="viewport">
+              <div class="grid-lines"></div>
+              <div class="moon"></div>
+              <div class="hill a"></div><div class="hill b"></div>
+              <div class="ground"></div>
+              <div class="sel-box"><i></i><i></i><i></i><i></i></div>
+              <div class="hero-char"><div class="head"></div><div class="body"></div></div>
+              <div class="enemy"></div>
+            </div>
+            <div class="tree">
+              <h4>شجرة المشهد</h4>
+              <div class="node sel"><span class="nd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C4B5FD" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span> اللاعب <small>CharacterBody2D</small></div>
+              <div class="node"><span class="nd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 6-3v14l-6-3V8Zm6 0 12-5v18L9 16"/></svg></span> الكاميرا <small>Camera2D</small></div>
+              <div class="node"><span class="nd"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F9A8D4" stroke-width="2.2" stroke-linecap="round"><path d="M5 21V11a7 7 0 0 1 14 0v10l-3.5-2.5L12 21l-3.5-2.5L5 21Z"/><circle cx="9.5" cy="11" r=".6" fill="#F9A8D4"/><circle cx="14.5" cy="11" r=".6" fill="#F9A8D4"/></svg></span> عدو الرعب <small>EnemyAI</small></div>
+            </div>
+            <div class="toolbar">
+              <div class="tool"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> عقدة</div>
+              <div class="tool"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-5 6 5 6m8-12 5 6-5 6"/></svg> كود</div>
+              <div class="tool play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg> تشغيل</div>
+              <div class="tool"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3Zm7 11 .9 2.3L22 17l-2.1.7L19 20l-.9-2.3L16 17l2.1-.7L19 14Z"/></svg> المساعد</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-card fc-b">
+          <b><span class="fc-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7m-7 3h4"/></svg></span> مساعد سهم الذكي</b>
+          <p>اسأله بالعربي وهو يكتب معاك الكود خطوة بخطوة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Features ===== -->
+  <section class="section alt" id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">المميزات</span>
+        <h2>محرك بيفهمك… وبيتكلم لغتك</h2>
+        <p>سهم مش مجرد ترجمة لواجهة Godot. كل حاجة فيه متظبطة عشان المطور العربي اللي بيشتغل من موبايله يوصل لنتيجة حقيقية بسرعة.</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="f-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 8h7m-7 3.5h5"/></svg></div>
+          <h3>شرح كل عقدة بالعربي</h3>
+          <p>كل عقدة في المحرك ليها شرح عربي واضح مع أمثلة كود جاهزة، فتفهم هي بتعمل إيه وتستخدمها إزاي من غير ما تخرج تدوّر بره.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+          <h3>مصمم للموبايل</h3>
+          <p>واجهة معمولة للمس من الأول: أزرار كبيرة، قوائم واضحة، ومساحات مريحة لصوبعك. تبني مشهدك وتعدّل عليه من غير ما تحارب الشاشة.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L18.7 9.5l-4.8 1.7L12 16l-1.9-4.8L5.3 9.5l4.8-1.7L12 3Z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg></div>
+          <h3>مساعد ذكاء اصطناعي بالعربي</h3>
+          <p>مساعد سهم الذكي عايش جوه المحرك: اسأله عن أي عقدة أو خطأ، وخليه يساعدك تكتب الكود وتصلّح المشاكل بلغتك.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11a7 7 0 0 1 14 0v10l-3.5-2.5L12 21l-3.5-2.5L5 21Z"/><circle cx="9.5" cy="11" r=".8" fill="currentColor"/><circle cx="14.5" cy="11" r=".8" fill="currentColor"/></svg></div>
+          <h3>إضافات جاهزة</h3>
+          <p>إضافات معمولة عشان تختصر عليك الطريق، زي عدو ألعاب الرعب بنسختيه 2D و3D: حطه في المشهد وابدأ تبني حواليه.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17Z" fill="currentColor" stroke="none"/></svg></div>
+          <h3>ثيم ليلي ونهاري</h3>
+          <p>اشتغل بالشكل اللي يريّح عينك: ثيم نهاري واضح وثيم ليلي هادي، وبدّل بينهم في أي وقت من جوه المحرك.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="f-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></div>
+          <h3>أدوات أكثر في زر واحد</h3>
+          <p>الأدوات اللي بتحتاجها كل يوم متجمعة في مكان واحد قريب من صوبعك، عشان وقتك يروح في اللعبة مش في التنقل بين القوائم.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Showcase ===== -->
+  <section class="section">
+    <div class="wrap show-grid">
+      <div class="reveal">
+        <span class="kicker">اتعلّم وانت شغال</span>
+        <h2 style="font-size:clamp(30px,4.6vw,44px);font-weight:900;margin:10px 0 12px">الكود بيشرح نفسه… بالعربي</h2>
+        <p style="color:var(--muted);font-size:17.5px">بدل ما تحفظ أسماء عقد إنجليزية وتدوّر على معناها، سهم بيقرّب لك الصورة: الشرح جنب الكود، والمثال جاهز يتجرّب على طول.</p>
+        <ul class="check-list">
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span><b>شرح لكل عقدة</b> — <span>إيه وظيفتها وإمتى تستخدمها، بكلام بسيط.</span></span></li>
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span><b>أمثلة كود عملية</b> — <span>انسخ المثال وعدّل عليه وشوف النتيجة فوراً.</span></span></li>
+          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span><b>مساعد يرد عليك</b> — <span>لو وقفت في حتة، اسأل المساعد الذكي من غير ما تسيب المحرك.</span></span></li>
+        </ul>
+      </div>
+      <div class="code-card reveal">
+        <div class="code-head">
+          <span class="dots"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></span>
+          <span class="file">player.gd</span>
+        </div>
+<pre><code><span class="tk-k">extends</span> CharacterBody2D
+
+<span class="tk-c"># سرعة حركة اللاعب</span>
+<span class="tk-k">var</span> speed = <span class="tk-n">300</span>
+
+<span class="tk-k">func</span> <span class="tk-f">_physics_process</span>(delta):
+    <span class="tk-c"># الاتجاه اللي اللاعب بيتحرك فيه</span>
+    <span class="tk-k">var</span> direction = Input.<span class="tk-f">get_vector</span>(
+        <span class="tk-s">"left"</span>, <span class="tk-s">"right"</span>, <span class="tk-s">"up"</span>, <span class="tk-s">"down"</span>)
+    velocity = direction * speed
+    <span class="tk-f">move_and_slide</span>()</code></pre>
+        <div class="explain">
+          <b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> شرح العقدة</b>
+          عقدة CharacterBody2D هي جسم اللاعب اللي بيتحرك ويصطدم بالعالم. الكود اللي فوق بيحرّكه في الاتجاهات الأربعة بسرعة ثابتة.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Addons ===== -->
+  <section class="section alt" id="addons">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">الإضافات</span>
+        <h2>أدوات جاهزة تختصر عليك الطريق</h2>
+        <p>بدل ما تبني كل حاجة من الصفر، ابدأ بإضافات معمولة خصيصاً لسهم وكمّل عليها لعبتك.</p>
+      </div>
+      <div class="addons">
+        <article class="addon ai reveal">
+          <div class="glow"></div>
+          <div class="a-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L18.7 9.5l-4.8 1.7L12 16l-1.9-4.8L5.3 9.5l4.8-1.7L12 3Z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg></div>
+          <h3>مساعد سهم الذكي</h3>
+          <p>مساعد ذكاء اصطناعي بالعربي جوه المحرك نفسه. اسأله عن العقد، اطلب منه يكتب معاك كود، أو خليه يشرح لك خطأ وقف قدامك — كل ده من غير ما تخرج من مشروعك.</p>
+          <div class="tags"><span>بالعربي</span><span>جوه المحرك</span><span>شرح وكود</span></div>
+        </article>
+        <article class="addon horror reveal">
+          <div class="glow"></div>
+          <div class="a-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11a7 7 0 0 1 14 0v10l-3.5-2.5L12 21l-3.5-2.5L5 21Z"/><circle cx="9.5" cy="11" r=".8" fill="currentColor"/><circle cx="14.5" cy="11" r=".8" fill="currentColor"/></svg></div>
+          <h3>عدو الرعب</h3>
+          <p>عدو جاهز لألعاب الرعب بنسختين 2D و3D. ضيفه لمشهدك وابدأ تبني أجواء الخوف حوالينه على طول، بدل ما تقضي أيام في برمجة مطاردة من الصفر.</p>
+          <div class="tags"><span>نسخة 2D</span><span>نسخة 3D</span><span>جاهز للمشهد</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Steps ===== -->
+  <section class="section" id="start">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">إزاي تبدأ</span>
+        <h2>ثلاث خطوات وتبقى جوه المحرك</h2>
+        <p>مفيش تثبيتات معقدة ولا إعدادات طويلة. نزّل، افتح، وابدأ تبني.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <div class="num">١</div>
+          <h3>حمّل نسخة أندرويد</h3>
+          <p>اضغط زر التحميل، واختار أحدث تشغيل ناجح في صفحة البناء على GitHub، وبعدين نزّل ملف <code>android-editor</code> من قسم Artifacts وثبّته على موبايلك.</p>
+        </article>
+        <article class="step reveal">
+          <div class="num">٢</div>
+          <h3>افتح مشروعك أو ابدأ جديد</h3>
+          <p>لو عندك مشروع Godot جاهز افتحه في سهم على طول، أو ابدأ مشروع جديد من الصفر واستكشف العقد بشرحها العربي.</p>
+        </article>
+        <article class="step reveal">
+          <div class="num">٣</div>
+          <h3>ابنِ وجرّب من موبايلك</h3>
+          <p>ركّب مشهدك باللمس، اكتب الكود بمساعدة المساعد الذكي، وشغّل لعبتك وجرّبها في نفس اللحظة على نفس الجهاز.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIP recharge ===== -->
+  <section class="section alt" id="vip">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">شحن VIP</span>
+        <h2>اشحن سهم VIP بـ 5 جنيه في الشهر</h2>
+        <p>سعر تجريبي حالياً: 5 جنيه بس لمدة شهر واحد. اختار مدة الشحن، ويوصلك كود سري خاص بيك تدخّله في شاشة التفعيل قبل ما المحرك يفتح.</p>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>النسخة المجانية</h3>
+          <p class="plan-sub">ابدأ واصنع لعبتك من موبايلك من غير ما تدفع حاجة.</p>
+          <div class="price"><span class="amount">0</span><span class="cur">جنيه</span><span class="per">/ على طول</span></div>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> محرك سهم على أندرويد بالعربي وباللمس</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> شرح كل عقدة بالعربي مع أمثلة كود</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> مشاريع Godot بتاعتك بتفتح فيه</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://github.com/amrkillbox-gif/godot/actions/workflows/android_builds.yml" target="_blank" rel="noopener">تحميل النسخة المجانية</a>
+        </article>
+        <article class="plan vip reveal">
+          <span class="trial-badge">سعر تجريبي حالياً</span>
+          <h3>نسخة VIP</h3>
+          <p class="plan-sub">اشحن وفعّل نسخة VIP بكود سري خاص بيك.</p>
+          <div class="price"><span class="amount" id="vipAmount">5</span><span class="cur">جنيه</span><span class="per" id="vipPer">/ شهر واحد</span></div>
+          <p class="months-label" id="monthsLabel">اختار مدة الشحن</p>
+          <div class="months" role="group" aria-labelledby="monthsLabel">
+            <button class="month-chip" type="button" data-months="1" aria-pressed="true">شهر واحد</button>
+            <button class="month-chip" type="button" data-months="3" aria-pressed="false">3 شهور</button>
+            <button class="month-chip" type="button" data-months="6" aria-pressed="false">6 شهور</button>
+            <button class="month-chip" type="button" data-months="12" aria-pressed="false">12 شهر</button>
+          </div>
+          <div class="vip-total">
+            <span>الإجمالي لمدة <span id="vipDuration">شهر واحد</span> — 5 جنيه للشهر</span>
+            <b id="vipTotal">5 جنيه</b>
+          </div>
+          <ul>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> كود سري خاص بيك لوحدك، بيتولّد بعد الشحن</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> تدخّل الكود في شاشة التفعيل قبل ما المحرك يفتح</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> الشحن بيفتح VIP للمدة اللي اخترتها، وتقدر تشحن تاني لما تخلص</li>
+          </ul>
+          <button class="btn btn-soon" type="button" disabled aria-disabled="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>
+            اشحن دلوقتي — الدفع بيجهّز
+          </button>
+          <p class="vip-note">بوابة الدفع الإلكتروني لسه بتتجهّز. أول ما تتفعّل هتقدر تدفع من هنا مباشرة ويوصلك كود التفعيل على طول.</p>
+        </article>
+      </div>
+      <div class="vip-how reveal">
+        <div class="how"><span class="n">١</span><div><b>اشحن من هنا</b><p>اختار المدة وادفع 5 جنيه عن كل شهر.</p></div></div>
+        <div class="how"><span class="n">٢</span><div><b>يوصلك كودك السري</b><p>بعد الشحن بيتولّد لك كود تفعيل خاص بيك.</p></div></div>
+        <div class="how"><span class="n">٣</span><div><b>فعّل وافتح المحرك</b><p>دخّل الكود في شاشة التفعيل ونسخة VIP هتفتح معاك.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Download CTA ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>جاهز تصنع لعبتك الأولى؟</h2>
+        <p>حمّل محرك سهم على موبايلك الأندرويد وابدأ النهاردة — بالعربي، وباللمس، ومن غير كمبيوتر.</p>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="https://github.com/amrkillbox-gif/godot/actions/workflows/android_builds.yml" target="_blank" rel="noopener">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            تحميل نسخة أندرويد
+          </a>
+          <a class="btn btn-outline-w" href="https://www.youtube.com/@Sahm-Engine" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.85-.5-5.7a2.9 2.9 0 0 0-2.05-2.05C18.6 3.75 12 3.75 12 3.75s-6.6 0-8.45.5A2.9 2.9 0 0 0 1.5 6.3C1 8.15 1 12 1 12s0 3.85.5 5.7a2.9 2.9 0 0 0 2.05 2.05c1.85.5 8.45.5 8.45.5s6.6 0 8.45-.5a2.9 2.9 0 0 0 2.05-2.05C23 15.85 23 12 23 12ZM9.75 15.5v-7L15.5 12l-5.75 3.5Z"/></svg>
+            قناة سهم على يوتيوب
+          </a>
+        </div>
+        <p class="small">التحميل حالياً من صفحة البناء على GitHub لحد ما تتوفر صفحة إصدارات رسمية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">الأسئلة الشائعة</span>
+        <h2>أسئلة بتتكرر كتير</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>هل محرك سهم مجاني؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="answer">فيه نسخة مجانية تقدر تحمّلها وتستخدمها في مشاريعك على طول. ولو عايز نسخة VIP، الشحن حالياً بسعر تجريبي 5 جنيه لمدة شهر واحد.</p>
+        </details>
+        <details class="reveal">
+          <summary>هل سهم مبني على Godot؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="answer">أيوه، سهم مبني على محرك Godot مفتوح المصدر، ومشاريع Godot بتاعتك بتفتح فيه. اللي بيضيفه سهم هو التجربة العربية الكاملة: شرح العقد بالعربي، واجهة مصممة للمس على الموبايل، ومساعد ذكاء اصطناعي بالعربي جوه المحرك.</p>
+        </details>
+        <details class="reveal">
+          <summary>بيشتغل على الموبايل فعلاً؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="answer">أيوه، دي الفكرة الأساسية من سهم: محرر كامل على موبايلك الأندرويد بأزرار لمس كبيرة وواجهة متظبطة للشاشات الصغيرة، فتبني لعبتك وتجرّبها من نفس الجهاز من غير كمبيوتر.</p>
+        </details>
+        <details class="reveal">
+          <summary>إزاي أشحن VIP وأفعّله؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="answer">من قسم «شحن VIP» في الموقع اختار مدة الشحن (5 جنيه للشهر الواحد حالياً). بعد الدفع بيتولّد لك كود سري خاص بيك، تدخّله في شاشة التفعيل اللي بتظهر قبل ما نسخة VIP تفتح. بوابة الدفع الإلكتروني لسه بتتجهّز، وأول ما تتفعّل هيبقى الدفع من الموقع مباشرة.</p>
+        </details>
+        <details class="reveal">
+          <summary>إزاي أحمّله بالظبط؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="answer">اضغط زر «تحميل نسخة أندرويد» في الموقع، هتفتح صفحة البناء على GitHub. اختار أحدث تشغيل ناجح، وانزل لقسم Artifacts ونزّل ملف المحرر، وبعدين ثبّته على موبايلك وافتحه.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <span class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 20C9 13 14 8 20 4M20 4h-6.5M20 4v6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span>محرك سهم<small>SAHM ENGINE</small></span>
+        </a>
+        <p>محرك ألعاب عربي مصمم للموبايل، عشان أي مطور عربي يقدر يصنع لعبته من موبايله وبلغته.</p>
+      </div>
+      <nav class="foot-links" aria-label="روابط الموقع">
+        <b>الموقع</b>
+        <a href="#features">المميزات</a>
+        <a href="#addons">الإضافات</a>
+        <a href="#start">إزاي تبدأ</a>
+        <a href="#vip">شحن VIP</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+      <nav class="foot-links" aria-label="روابط خارجية">
+        <b>تابع سهم</b>
+        <a href="https://github.com/amrkillbox-gif/godot/actions/workflows/android_builds.yml" target="_blank" rel="noopener">تحميل نسخة أندرويد</a>
+        <a href="https://www.youtube.com/@Sahm-Engine" target="_blank" rel="noopener">قناة يوتيوب</a>
+        <a href="https://github.com/amrkillbox-gif/godot" target="_blank" rel="noopener">المشروع على GitHub</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© محرك سهم — اصنع لعبتك من موبايلك.</span>
+      <span>سهم مبني على Godot Engine، وهو مشروع مفتوح المصدر متاح برخصة MIT.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Theme toggle (in-memory only; defaults to system preference)
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var icon = document.getElementById('themeIcon');
+  var moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+  var sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5m0 14v2.5M2.5 12H5m14 0h2.5M5 5l1.8 1.8m10.4 10.4L19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>';
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function syncIcon(){ icon.innerHTML = isDark() ? sun : moon; }
+  syncIcon();
+  btn.addEventListener('click', function(){
+    root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    syncIcon();
+  });
+
+
+  // VIP recharge: choose duration, 5 EGP per month
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.month-chip'));
+  var amountEl = document.getElementById('vipAmount');
+  var perEl = document.getElementById('vipPer');
+  var totalEl = document.getElementById('vipTotal');
+  var durationEl = document.getElementById('vipDuration');
+  var labels = { '1': 'شهر واحد', '3': '3 شهور', '6': '6 شهور', '12': '12 شهر' };
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var months = parseInt(chip.getAttribute('data-months'), 10);
+      var total = months * 5;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      amountEl.textContent = total;
+      perEl.textContent = '/ ' + labels[String(months)];
+      totalEl.textContent = total + ' جنيه';
+      durationEl.textContent = labels[String(months)];
+    });
+  });
+
+  // Scroll reveal (progressive enhancement: content stays visible without JS)
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    return;
+  }
+  var vh = window.innerHeight || 800;
+  var pending = els.filter(function(el){
+    return el.getBoundingClientRect().top > vh * 0.92;
+  });
+  pending.forEach(function(el){ el.classList.add('pre'); });
+  function show(el){ el.classList.remove('pre'); el.classList.add('in'); }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  pending.forEach(function(el){ io.observe(el); });
+  // Failsafe: never leave content hidden if IO misbehaves
+  setTimeout(function(){ pending.forEach(show); }, 2500);
+})();
+</script>
+</body>
+</html>
