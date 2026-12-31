@@ -1,10 +1,11 @@
-// Welcome email via Resend (https://resend.com).
+// Welcome email via Brevo (preferred, works without owning a domain once the
+// sender email is verified) or Resend (needs a verified domain to mail
+// anyone other than the account owner).
 // Secrets come ONLY from environment variables:
-//   RESEND_API_KEY - API key from the Resend dashboard (secret, Vercel only)
-//   EMAIL_FROM     - optional sender, e.g. "محرك سهم <hello@yourdomain.com>"
-//                    Without a verified domain Resend only delivers from
-//                    onboarding@resend.dev to the account owner's own email.
-// If RESEND_API_KEY is not set, sending is skipped quietly (login still works).
+//   BREVO_API_KEY  - API key from Brevo (secret, Vercel only)
+//   RESEND_API_KEY - API key from Resend (secret, Vercel only)
+//   EMAIL_FROM     - sender email verified in the provider, e.g. you@gmail.com
+// If no key is set, sending is skipped quietly (login still works).
 const crypto = require('crypto');
 
 const WELCOME_COOKIE = 'sahm_welcomed';
@@ -58,7 +59,24 @@ function welcomeHtml(name) {
 </div></body></html>`;
 }
 
+const SUBJECT = 'أهلًا بيك في محرك سهم 🎮 حسابك بقى جاهز';
+
 async function sendWelcomeEmail(user) {
+  const fromEmail = (process.env.EMAIL_FROM || '').replace(/^.*<([^>]+)>.*$/, '$1').trim();
+  if (process.env.BREVO_API_KEY && fromEmail) {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        sender: { name: 'محرك سهم', email: fromEmail },
+        to: [{ email: user.email, name: user.name || undefined }],
+        subject: SUBJECT,
+        htmlContent: welcomeHtml(user.name)
+      })
+    });
+    if (!res.ok) throw new Error('email_send_failed_' + res.status);
+    return { sent: true };
+  }
   const key = process.env.RESEND_API_KEY;
   if (!key) return { sent: false, reason: 'not_configured' };
   const from = process.env.EMAIL_FROM || 'محرك سهم <onboarding@resend.dev>';
@@ -68,7 +86,7 @@ async function sendWelcomeEmail(user) {
     body: JSON.stringify({
       from,
       to: [user.email],
-      subject: 'أهلًا بيك في محرك سهم 🎮 حسابك بقى جاهز',
+      subject: SUBJECT,
       html: welcomeHtml(user.name)
     })
   });
