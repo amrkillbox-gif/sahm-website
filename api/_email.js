@@ -1,4 +1,4 @@
-// Welcome email via Brevo (preferred, works without owning a domain once the
+// Welcome email via Brevo (connected 2027-01-01) (preferred, works without owning a domain once the
 // sender email is verified) or Resend (needs a verified domain to mail
 // anyone other than the account owner).
 // Secrets come ONLY from environment variables:
