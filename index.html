@@ -480,6 +480,44 @@
   .pay-disabled:hover{transform:none}
   @media (max-width:880px){ .nav .g-placeholder .g-text{display:none} .nav .g-placeholder{padding:8px 12px} }
 
+  /* ---------- Clean pass: reference whitespace + Sahm effects ---------- */
+  :root{--bg:#F8F6FF;--bg-2:#F1EBFF;--surface-2:#FFFFFF;--line:#E4DCF8;--shadow:0 18px 44px -26px rgba(91,33,182,.35);--shadow-sm:0 8px 24px -16px rgba(91,33,182,.28)}
+  body{font-size:16.5px;line-height:1.7}
+  .wrap{width:min(1040px,100% - 40px)}
+  .nav{background:rgba(248,246,255,.9)}
+  .btn{border-radius:999px;min-height:50px;padding:11px 26px}
+  .btn-nav{border-radius:999px}
+  .hero{padding:72px 0 88px}
+  .hero::before{background:radial-gradient(520px 340px at 88% -8%,rgba(124,58,237,.16),transparent 65%),radial-gradient(460px 320px at 2% 16%,rgba(6,182,212,.12),transparent 65%)}
+  .hero-grid{gap:64px}
+  .hero h1{font-size:clamp(48px,7vw,76px)}
+  .tagline{font-size:clamp(26px,4vw,36px)}
+  .badge{box-shadow:none}
+  .float-card{box-shadow:var(--shadow-sm)}
+  .section{padding:72px 0}
+  .section.alt{background:#fff;border-block:1px solid var(--line)}
+  .sec-head{margin-bottom:36px}
+  .sec-head h2{font-size:clamp(28px,4vw,38px);font-weight:800}
+  .features{gap:16px}
+  .feature{border-radius:18px;padding:24px;box-shadow:none}
+  .feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+  .f-ic{width:46px;height:46px;border-radius:14px;margin-bottom:14px;background:#EDE9FE!important;color:var(--purple)}
+  .feature h3{font-size:18px}
+  .steps{gap:16px}
+  .step{border-radius:18px;padding:26px 24px}
+  .step .num{width:44px;height:44px;border-radius:999px;font-size:19px;box-shadow:none}
+  .plans{gap:18px}
+  .plan{border-radius:22px;padding:30px}
+  .vip-how{gap:14px}
+  .vip-how .how{border-radius:16px;padding:18px 20px}
+  .cta{border-radius:26px;padding:52px 28px}
+  .faq{gap:10px}
+  .faq details{border-radius:16px}
+  .faq summary{padding:16px 20px;font-size:17px}
+  footer{padding:44px 0 34px}
+  @media (max-width:880px){.section{padding:56px 0}.hero{padding:48px 0 72px}}
+  @media (max-width:560px){.float-card{display:none}.stage{margin-top:0;margin-bottom:0}.wrap{width:calc(100% - 36px)}}
+
 </style>
 </head>
 <body>
@@ -494,7 +532,6 @@
     </a>
     <nav class="nav-links" aria-label="أقسام الموقع">
       <a href="#features">المميزات</a>
-      <a href="#addons">الإضافات</a>
       <a href="#start">إزاي تبدأ</a>
       <a href="#vip">سهم VIP</a>
       <a href="#faq">الأسئلة الشائعة</a>
@@ -524,7 +561,7 @@
         <h1>محرك <span class="grad">سهم</span></h1>
         <p class="tagline">اصنع لعبتك من موبايلك</p>
         <p class="hero-desc">
-          محرك ألعاب بالعربي، مصمم للمس على الموبايل. شرح العقد بالعربي مع أمثلة كود، ومساعد ذكي جوه المحرك. من غير كمبيوتر.
+          محرك ألعاب عربي للموبايل، مبني على Godot. شرح العقد بالعربي، ومساعد ذكي جوه المحرك.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://github.com/amrkillbox-gif/sahm-website/releases/latest/download/Sahm-Engine.zip" download>
@@ -596,7 +633,7 @@
       <div class="sec-head reveal">
         <span class="kicker">المميزات</span>
         <h2>إيه اللي هتلاقيه في سهم؟</h2>
-        <p>سهم مبني على Godot، بس الواجهة والشرح والأدوات معمولة للمطور العربي اللي بيشتغل من موبايله.</p>
+        <p>الواجهة والشرح والأدوات معمولة للمطور العربي اللي بيشتغل من موبايله.</p>
       </div>
       <div class="features">
         <article class="feature reveal">
@@ -628,70 +665,6 @@
           <div class="f-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></div>
           <h3>أدوات أكثر في زر واحد</h3>
           <p>الأدوات اللي بتستخدمها كل يوم متجمعة في مكان واحد قريب من صوبعك.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Showcase ===== -->
-  <section class="section">
-    <div class="wrap show-grid">
-      <div class="reveal">
-        <span class="kicker">اتعلّم وانت شغال</span>
-        <h2 style="font-size:clamp(30px,4.6vw,44px);font-weight:900;margin:10px 0 12px">الشرح جنب الكود</h2>
-        <p style="color:var(--muted);font-size:17.5px">بدل ما تدوّر على معنى كل عقدة بره، الشرح والمثال موجودين جوه المحرك.</p>
-        <ul class="check-list">
-          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span><b>شرح لكل عقدة</b> — <span>إيه وظيفتها وإمتى تستخدمها، بكلام بسيط.</span></span></li>
-          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span><b>أمثلة كود عملية</b> — <span>انسخ المثال وعدّل عليه وشوف النتيجة فوراً.</span></span></li>
-          <li><span class="ck"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span><b>مساعد يرد عليك</b> — <span>لو وقفت في حتة، اسأل المساعد الذكي من غير ما تسيب المحرك.</span></span></li>
-        </ul>
-      </div>
-      <div class="code-card reveal">
-        <div class="code-head">
-          <span class="dots"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></span>
-          <span class="file">player.gd</span>
-        </div>
-<pre><code><span class="tk-k">extends</span> CharacterBody2D
-
-<span class="tk-c"># سرعة حركة اللاعب</span>
-<span class="tk-k">var</span> speed = <span class="tk-n">300</span>
-
-<span class="tk-k">func</span> <span class="tk-f">_physics_process</span>(delta):
-    <span class="tk-c"># الاتجاه اللي اللاعب بيتحرك فيه</span>
-    <span class="tk-k">var</span> direction = Input.<span class="tk-f">get_vector</span>(
-        <span class="tk-s">"left"</span>, <span class="tk-s">"right"</span>, <span class="tk-s">"up"</span>, <span class="tk-s">"down"</span>)
-    velocity = direction * speed
-    <span class="tk-f">move_and_slide</span>()</code></pre>
-        <div class="explain">
-          <b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13ZM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> شرح العقدة</b>
-          عقدة CharacterBody2D هي جسم اللاعب اللي بيتحرك ويصطدم بالعالم. الكود اللي فوق بيحرّكه في الاتجاهات الأربعة بسرعة ثابتة.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Addons ===== -->
-  <section class="section alt" id="addons">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <span class="kicker">الإضافات</span>
-        <h2>إضافات جاهزة للاستخدام</h2>
-        <p>ابدأ من حاجة جاهزة وكمّل عليها، بدل ما تبني كل حاجة من الصفر.</p>
-      </div>
-      <div class="addons">
-        <article class="addon ai reveal">
-          <div class="glow"></div>
-          <div class="a-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L18.7 9.5l-4.8 1.7L12 16l-1.9-4.8L5.3 9.5l4.8-1.7L12 3Z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/></svg></div>
-          <h3>مساعد سهم الذكي</h3>
-          <p>اسأله عن العقد، اطلب منه يكتب معاك كود، أو خليه يشرح خطأ وقف قدامك. كل ده من غير ما تخرج من مشروعك.</p>
-          <div class="tags"><span>بالعربي</span><span>جوه المحرك</span><span>شرح وكود</span></div>
-        </article>
-        <article class="addon horror reveal">
-          <div class="glow"></div>
-          <div class="a-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V11a7 7 0 0 1 14 0v10l-3.5-2.5L12 21l-3.5-2.5L5 21Z"/><circle cx="9.5" cy="11" r=".8" fill="currentColor"/><circle cx="14.5" cy="11" r=".8" fill="currentColor"/></svg></div>
-          <h3>عدو الرعب</h3>
-          <p>عدو جاهز لألعاب الرعب بنسختين 2D و3D. ضيفه لمشهدك وابنِ حواليه، بدل برمجة مطاردة من الصفر.</p>
-          <div class="tags"><span>نسخة 2D</span><span>نسخة 3D</span><span>جاهز للمشهد</span></div>
         </article>
       </div>
     </div>
@@ -731,7 +704,7 @@
       <div class="sec-head center reveal">
         <span class="kicker">سهم VIP مدى الحياة</span>
         <h2>عرض الإطلاق: سهم VIP بـ 3 دولار مرة واحدة مدى الحياة</h2>
-        <p>عرض الإطلاق: 3 دولار مرة واحدة بدل 5، وVIP يفضل معاك مدى الحياة من غير تجديد. سجّل دخولك بجوجل الأول، وبعد الدفع الكود هيتبعت على نفس Gmail ويظهر في حسابك هنا.</p>
+        <p>3 دولار مرة واحدة بدل 5، وVIP معاك مدى الحياة من غير تجديد. الكود هيوصلك على Gmail ويظهر في حسابك هنا.</p>
       </div>
       <div class="plans">
         <article class="plan reveal">
@@ -852,8 +825,7 @@
       <nav class="foot-links" aria-label="روابط الموقع">
         <b>الموقع</b>
         <a href="#features">المميزات</a>
-        <a href="#addons">الإضافات</a>
-        <a href="#start">إزاي تبدأ</a>
+          <a href="#start">إزاي تبدأ</a>
         <a href="#vip">سهم VIP</a>
         <a href="#faq">الأسئلة الشائعة</a>
       </nav>
