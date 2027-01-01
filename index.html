@@ -222,7 +222,7 @@
   .step code{direction:ltr;display:inline-block;background:var(--bg-2);border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:13.5px;color:var(--purple);font-family:ui-monospace,Menlo,monospace}
 
 
-  /* Pricing / VIP recharge */
+  /* Pricing / VIP lifetime */
   .plans{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;align-items:stretch}
   .plan{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px 32px;display:flex;flex-direction:column}
   .plan h3{font-size:23px;font-weight:900}
@@ -252,17 +252,6 @@
     background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);
     border-radius:999px;padding:6px 15px;font-weight:800;font-size:14px;margin-bottom:16px;
   }
-  .months-label{font-family:"Cairo";font-weight:800;font-size:16px;margin:20px 0 12px}
-  .months{display:flex;flex-wrap:wrap;gap:10px}
-  .month-chip{
-    min-height:50px;padding:10px 20px;border-radius:15px;cursor:pointer;
-    font-family:"Cairo";font-weight:800;font-size:16px;color:#fff;
-    background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.38);
-    transition:background .18s ease,border-color .18s ease,transform .18s ease;
-  }
-  .month-chip:hover{border-color:#fff}
-  .month-chip:active{transform:scale(.97)}
-  .month-chip[aria-pressed="true"]{background:#fff;color:var(--purple-deep);border-color:#fff}
   .vip-total{
     display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;
     background:rgba(12,8,32,.32);border:1px solid rgba(255,255,255,.28);
@@ -312,7 +301,6 @@
   }
   @media (max-width:560px){
     .plan{padding:28px 24px}
-    .month-chip{flex:1 1 calc(50% - 10px)}
     .price .amount{font-size:50px}
   }
 
@@ -454,8 +442,6 @@
   .faq details{transition:border-color .25s ease,box-shadow .25s ease}
   .faq details:hover{box-shadow:var(--shadow-sm)}
   .faq details[open] .answer{animation:faq-open .35s ease both}
-  .month-chip{transition:background .2s ease,border-color .2s ease,transform .2s ease}
-  .month-chip[aria-pressed="true"]{transform:scale(1.04)}
   .price .amount{display:inline-block}
   .price .amount.tick{animation:pop-in .35s ease both}
   .reveal{transition:opacity .75s ease,transform .75s cubic-bezier(.22,.8,.32,1)}
@@ -510,7 +496,7 @@
       <a href="#features">المميزات</a>
       <a href="#addons">الإضافات</a>
       <a href="#start">إزاي تبدأ</a>
-      <a href="#vip">شحن VIP</a>
+      <a href="#vip">سهم VIP</a>
       <a href="#faq">الأسئلة الشائعة</a>
     </nav>
     <div class="google-slot" data-google-slot aria-label="تسجيل الدخول بجوجل">
@@ -739,13 +725,13 @@
     </div>
   </section>
 
-  <!-- ===== VIP recharge ===== -->
+  <!-- ===== VIP lifetime ===== -->
   <section class="section alt" id="vip">
     <div class="wrap">
       <div class="sec-head center reveal">
-        <span class="kicker">شحن VIP</span>
-        <h2>عرض الإطلاق: سهم VIP بـ 3 دولار في الشهر</h2>
-        <p>عرض الإطلاق: 3 دولار للشهر بدل 5. سجّل دخولك بجوجل الأول، وبعد الدفع الكود هيتبعت على نفس Gmail ويظهر في حسابك هنا.</p>
+        <span class="kicker">سهم VIP مدى الحياة</span>
+        <h2>عرض الإطلاق: سهم VIP بـ 3 دولار مرة واحدة مدى الحياة</h2>
+        <p>عرض الإطلاق: 3 دولار مرة واحدة بدل 5، وVIP يفضل معاك مدى الحياة من غير تجديد. سجّل دخولك بجوجل الأول، وبعد الدفع الكود هيتبعت على نفس Gmail ويظهر في حسابك هنا.</p>
       </div>
       <div class="plans">
         <article class="plan reveal">
@@ -762,27 +748,20 @@
         <article class="plan vip reveal">
           <span class="trial-badge">عرض إطلاق — بدل 5 دولار</span>
           <h3>نسخة VIP</h3>
-          <p class="plan-sub">اشحن وفعّل نسخة VIP بكود سري خاص بيك.</p>
-          <div class="price"><span class="amount" id="vipAmount">3</span><span class="cur">دولار</span><span class="old" id="vipOld">5 دولار</span><span class="per" id="vipPer">/ شهر واحد</span></div>
-          <p class="months-label" id="monthsLabel">اختار مدة الشحن</p>
-          <div class="months" role="group" aria-labelledby="monthsLabel">
-            <button class="month-chip" type="button" data-months="1" aria-pressed="true">شهر واحد</button>
-            <button class="month-chip" type="button" data-months="3" aria-pressed="false">3 شهور</button>
-            <button class="month-chip" type="button" data-months="6" aria-pressed="false">6 شهور</button>
-            <button class="month-chip" type="button" data-months="12" aria-pressed="false">12 شهر</button>
-          </div>
+          <p class="plan-sub">ادفع مرة واحدة وفعّل نسخة VIP بكود سري خاص بيك مدى الحياة.</p>
+          <div class="price"><span class="amount">3</span><span class="cur">دولار</span><span class="old">5 دولار</span><span class="per">/ مرة واحدة مدى الحياة</span></div>
           <div class="vip-total">
-            <span>الإجمالي لمدة <span id="vipDuration">شهر واحد</span> — 3 دولار للشهر بعرض الإطلاق</span>
-            <b id="vipTotal">3 دولار</b>
+            <span>الإجمالي مرة واحدة — من غير تجديد ولا انتهاء</span>
+            <b>3 دولار</b>
           </div>
           <ul>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> كود سري خاص بيك لوحدك، بيتولّد بعد الشحن</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> كود سري خاص بيك لوحدك، بيتولّد بعد الدفع</li>
             <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> تدخّل الكود في شاشة التفعيل قبل ما المحرك يفتح</li>
-            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> الشحن بيفتح VIP للمدة اللي اخترتها، وتقدر تشحن تاني لما تخلص</li>
+            <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg> الدفع مرة واحدة بيفتح VIP مدى الحياة، من غير تجديد ولا انتهاء</li>
           </ul>
           <div class="google-box">
             <h4>سجّل بجوجل عشان الكود يوصلك</h4>
-            <p>الكود السري هيتبعت على نفس Gmail اللي سجلت بيه، وهيظهر كمان في حسابك هنا عشان ما يضيعش منك. الكود بيشتغل على جهاز واحد، ولمدة الشحن اللي اخترتها.</p>
+            <p>الكود السري هيتبعت على نفس Gmail اللي سجلت بيه، وهيظهر كمان في حسابك هنا عشان ما يضيعش منك. الكود بيشتغل على جهاز واحد ومدى الحياة، من غير انتهاء.</p>
             <div class="google-slot" data-google-slot aria-label="تسجيل الدخول بجوجل">
               <span class="g-placeholder"><span class="g-mark">G</span><span class="g-text">تسجيل الدخول بجوجل — بيجهّز</span></span>
             </div>
@@ -799,7 +778,7 @@
       </div>
       <div class="vip-how reveal">
         <div class="how"><span class="n">١</span><div><b>سجّل بجوجل</b><p>ادخل بنفس Gmail اللي عايز الكود يوصلك عليه.</p></div></div>
-        <div class="how"><span class="n">٢</span><div><b>ادفع واختار المدة</b><p>3 دولار للشهر بعرض الإطلاق. الدفع بيجهّز حالياً.</p></div></div>
+        <div class="how"><span class="n">٢</span><div><b>ادفع مرة واحدة</b><p>3 دولار بعرض الإطلاق وVIP معاك مدى الحياة. الدفع بيجهّز حالياً.</p></div></div>
         <div class="how"><span class="n">٣</span><div><b>استلم الكود وفعّل</b><p>الكود هيوصلك على Gmail ويظهر في حسابك. دخّله في شاشة التفعيل وVIP تفتح.</p></div></div>
       </div>
     </div>
@@ -836,7 +815,7 @@
       <div class="faq">
         <details class="reveal">
           <summary>هل محرك سهم مجاني؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <p class="answer">أيوه، فيه نسخة مجانية تقدر تحمّلها وتستخدمها على طول. نسخة VIP بعرض إطلاق 3 دولار للشهر بدل 5، والدفع لسه بيجهّز.</p>
+          <p class="answer">أيوه، فيه نسخة مجانية تقدر تحمّلها وتستخدمها على طول. نسخة VIP بعرض إطلاق 3 دولار مرة واحدة مدى الحياة بدل 5، من غير تجديد، والدفع لسه بيجهّز.</p>
         </details>
         <details class="reveal">
           <summary>هل سهم مبني على Godot؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -847,8 +826,8 @@
           <p class="answer">أيوه. محرر كامل على أندرويد بأزرار لمس كبيرة، تبني لعبتك وتجرّبها من نفس الجهاز.</p>
         </details>
         <details class="reveal">
-          <summary>إزاي أشحن VIP وأفعّله؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <p class="answer">سجّل دخولك بجوجل من قسم «شحن VIP»، واختار مدة الشحن (3 دولار للشهر بعرض الإطلاق). الدفع لسه بيجهّز؛ أول ما يفتح وتدفع، الكود هيتبعت على Gmail بتاعك ويظهر في حسابك هنا. دخّله في شاشة التفعيل وVIP تفتح. الكود لجهاز واحد.</p>
+          <summary>إزاي أشتري VIP وأفعّله؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="answer">سجّل دخولك بجوجل من قسم «سهم VIP»، وادفع 3 دولار مرة واحدة بعرض الإطلاق. الدفع لسه بيجهّز؛ أول ما يفتح وتدفع، الكود هيتبعت على Gmail بتاعك ويظهر في حسابك هنا. دخّله في شاشة التفعيل وVIP تفتح مدى الحياة من غير تجديد ولا انتهاء. الكود لجهاز واحد.</p>
         </details>
         <details class="reveal">
           <summary>إزاي أحمّله بالظبط؟<span class="plus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -875,7 +854,7 @@
         <a href="#features">المميزات</a>
         <a href="#addons">الإضافات</a>
         <a href="#start">إزاي تبدأ</a>
-        <a href="#vip">شحن VIP</a>
+        <a href="#vip">سهم VIP</a>
         <a href="#faq">الأسئلة الشائعة</a>
       </nav>
       <nav class="foot-links" aria-label="روابط خارجية">
@@ -903,39 +882,6 @@ window.SAHM_GOOGLE_CLIENT_ID = window.SAHM_GOOGLE_CLIENT_ID ||
   var nav = document.querySelector('.nav');
   function onScroll(){ if (nav) nav.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
-
-  // VIP duration chips with animated total
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.month-chip'));
-  var amountEl = document.getElementById('vipAmount');
-  var oldEl = document.getElementById('vipOld');
-  var perEl = document.getElementById('vipPer');
-  var totalEl = document.getElementById('vipTotal');
-  var durationEl = document.getElementById('vipDuration');
-  var labels = { '1':'شهر واحد', '3':'3 شهور', '6':'6 شهور', '12':'12 شهر' };
-  function countTo(el, to){
-    if (!el) return;
-    if (reduceMotion) { el.textContent = to; return; }
-    var from = parseInt(el.textContent, 10) || 0, start = null;
-    function step(t){
-      if (!start) start = t;
-      var k = Math.min((t - start) / 380, 1);
-      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-    el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
-  }
-  chips.forEach(function(chip){
-    chip.addEventListener('click', function(){
-      var months = parseInt(chip.getAttribute('data-months'), 10);
-      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
-      countTo(amountEl, months * 3);
-      if (oldEl) oldEl.textContent = (months * 5) + ' دولار';
-      if (perEl) perEl.textContent = '/ ' + labels[String(months)];
-      if (totalEl) totalEl.textContent = (months * 3) + ' دولار';
-      if (durationEl) durationEl.textContent = labels[String(months)];
-    });
-  });
 
   // Gentle phone tilt on devices with a mouse
   var stage = document.querySelector('.stage');
